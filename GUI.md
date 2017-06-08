@@ -9,6 +9,7 @@ This document shows general flow how test_driver interacts with a web browser to
 This document compares 2 graph representation options: [graphiviz](http://www.graphviz.org/) and [sigma.js](http://sigmajs.org/) in detail.
 
 ## 2. Overall Architecture
+![GUI - Overall hierarchy](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/pub?w=767&h=252)
 
 ## 3. Graph Representation Option 1: [graphiviz](http://www.graphviz.org/)
 TBD
