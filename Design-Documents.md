@@ -1,0 +1,1 @@
+Here we store design documents for sprockets framework.
