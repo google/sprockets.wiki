@@ -11,6 +11,12 @@ This document compares 2 graph representation options: [graphiviz](http://www.gr
 ## 2. Overall Architecture
 ![GUI - Overall hierarchy](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/pub?w=767&h=252)
 
+(Original diagram can be editted from [here](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/edit))
+
+When test_driver is running, it hosts a web server which waits for web socket connections. GUI page on a web browser connects a web socket, fetches the state transition information, and renders a directed graph representing the state transition.
+
+Output formatter forwards any state transition happening or error messages to GUI page to refresh the graph.
+
 ## 3. Graph Representation Option 1: [graphiviz](http://www.graphviz.org/)
 TBD
 
