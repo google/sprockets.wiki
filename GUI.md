@@ -1,1 +1,18 @@
-Graphic User Interface for Sprockets
+# Graphic User Interface for Sprockets
+*Last updated at 2017-06-08*
+
+## 1. Objectives
+Sprockets test_driver expands state transition graph based on STL. Since the number of vertexes (i.e. states) edges (i.e. transitions) could be expanded much more than ones specified in STL, an effective graph representation would be much helpful for users to understand what is going on currently and which state transitions fail during test.
+
+This document shows general flow how test_driver interacts with a web browser to draw a graph for test and represent its progress.
+
+This document compares 2 graph representation optionsL graphviz and sigma.js in detail.
+
+## 2. Overall Architecture
+
+## 3. Graph Representation Option 1: [graphiviz](http://www.graphviz.org/)
+TBD
+
+## 4. Graph Representation Option 2: [sigma.js](http://sigmajs.org/)
+TBD
+
