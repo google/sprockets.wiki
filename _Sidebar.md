@@ -1,4 +1,4 @@
-* [Home](https://github.com/google/sprockets/wiki)
+* [Home]()
 
 Design Documents
-* [GUI](https://github.com/google/sprockets/wiki/GUI)
+* [GUI](GUI)
