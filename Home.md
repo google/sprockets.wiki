@@ -1,1 +1,2 @@
-Welcome to the sprockets wiki!
+Design documents
+* [GUI](GUI)
