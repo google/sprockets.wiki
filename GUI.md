@@ -2,11 +2,11 @@
 *Last updated at 2017-06-08*
 
 ## 1. Objectives
-Sprockets test_driver expands state transition graphs based on STL. Since the number of vertexes (i.e. states) edges (i.e. transitions) could be expanded much more than ones specified in STL, an effective visual graph representation would be much helpful for users to understand what is going on currently and which state transitions fail during test.
+Sprockets test_driver expands state transition graphs based on STL. Since the number of vertexes (i.e. states) and edges (i.e. transitions) could be expanded much more than ones specified in STL, an effective visual graph representation would be much helpful for users to understand what is going on currently and which state transitions fail during test.
 
 This document shows general flow how test_driver interacts with a web browser to draw a graph for test and represent its progress.
 
-This document compares 2 graph representation options: [graphiviz](#3-graph-representation-option-1-graphiviz) and [sigma.js](#4-graph-representation-option-2-sigmajs) in detail.
+Graph representation is based on [sigma.js](http://sigmajs.org/) which supports most [requirements](#3-requirements).
 
 ## 2. Overall Architecture
 ![GUI - Overall hierarchy](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/pub?w=767&h=252)
@@ -19,12 +19,20 @@ A GUI page on a web browser connects a web socket to the web server running in t
 
 [Error handler](https://github.com/google/sprockets/blob/master/stl/error_handler.py) forwards any state transition happening or error/success/progress messages to GUI page to refresh the graph. GUI pages highlight current state transition (i.e. edge) and (optionally) print error/success/progress messages in a separate console window.
 
-## 3. Graph Representation Option 1: [graphiviz](http://www.graphviz.org/)
-TBD
+## 3. Requirements
+* test_driver.py has a mode to accept a websocket from GUI to control test flow. GUI should be able to start the test specified in the manifest, stop the test, get the entire graph of the test, and get current test status.
+* error_handler in test_driver.py reports compile-time parsing errors and run-time state transition progress including successes and errors.
+* GUI interprets and presents the graph and state transition progress in the main window.
+* When user selects a node, a pop-up window shows detailed information of given node including states.
+* When user selects an edge, a pop-up window shows detailed information of given edge including events and error_states. Note that pre_states and post_states are obvious from graph.
+* GUI prints messages of state transition progress including error messages in the console window.
+* GUI associates graph edges and error messages. When user selects an edge in the graph window, the console window scrolls to the latest error message associated to the edge. Or vice versa.
+* [Stretched] For each state transition failures, GUI can instruct test_drivier.py to restart the test only to test the given transition. test_driver.py knows shortest path to test the given state transition.
 
-## 4. Graph Representation Option 2: [sigma.js](http://sigmajs.org/)
-TBD
+## 4. Graph Representation: [sigma.js](http://sigmajs.org/)
+[sigma.js](http://sigmajs.org/) supports most requirements to present the state transition graph efficiently. It can zoom, have different views, hover over nodes & edges, add callbacks, change colors of nodes & edges, etc. Since it is under [MIT license](https://github.com/jacomyal/sigma.js/blob/master/LICENSE.txt), it is allowed to be modified by any purpose.
 
 ## 5. Other Graph Representation Options, but Not Chosen
-* [SCXML](https://en.wikipedia.org/wiki/SCXML)
+* [graphiviz](http://www.graphviz.org/): flexible, but not modifiable to add callbacks
+* [SCXML](https://en.wikipedia.org/wiki/SCXML): XML based, and seems too heavy in graph representation
 * [d3js](https://d3js.org/)
