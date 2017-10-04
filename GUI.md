@@ -6,7 +6,7 @@ Sprockets test_driver expands state transition graphs based on STL. Since the nu
 
 This document shows general flow how test_driver interacts with a web browser to draw a graph for test and represent its progress.
 
-This document compares 2 graph representations, [graphiviz]() and [sigma.js](http://sigmajs.org/) in details.
+This document compares 2 graph representations, [graphiviz](#41-graphiviz) and [sigma.js](#42-sigma.js) in details.
 
 ## 2. Overall Architecture
 ![GUI - Overall hierarchy](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/pub?w=767&h=252)
