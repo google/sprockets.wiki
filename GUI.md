@@ -6,7 +6,7 @@ Sprockets test_driver expands state transition graphs based on STL. Since the nu
 
 This document shows general flow how test_driver interacts with a web browser to draw a graph for test and represent its progress.
 
-Graph representation is based on [sigma.js](http://sigmajs.org/) which supports most [requirements](#3-requirements).
+This document compares 2 graph representations, [graphiviz]() and [sigma.js](http://sigmajs.org/) in details.
 
 ## 2. Overall Architecture
 ![GUI - Overall hierarchy](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/pub?w=767&h=252)
@@ -29,10 +29,21 @@ A GUI page on a web browser connects a web socket to the web server running in t
 * GUI associates graph edges and error messages. When user selects an edge in the graph window, the console window scrolls to the latest error message associated to the edge. Or vice versa.
 * [Stretched] For each state transition failures, GUI can instruct test_drivier.py to restart the test only to test the given transition. test_driver.py knows shortest path to test the given state transition.
 
-## 4. Graph Representation: [sigma.js](http://sigmajs.org/)
-[sigma.js](http://sigmajs.org/) supports most requirements to present the state transition graph efficiently. It can zoom, have different views, hover over nodes & edges, add callbacks, change colors of nodes & edges, etc. Since it is under [MIT license](https://github.com/jacomyal/sigma.js/blob/master/LICENSE.txt), it is allowed to be modified by any purpose.
+## 4. Graph Representation Options
+### 4.1. [graphiviz](http://www.graphviz.org/)
+* pros
+  * Actual representation of graph is automatically calculated including node positions, edge shapes, etc.
+* const
+  * modifiable to add callbacks
 
-## 5. Other Graph Representation Options, but Not Chosen
-* [graphiviz](http://www.graphviz.org/): flexible, but not modifiable to add callbacks
+### 4.2. [sigma.js](http://sigmajs.org/)
+* pros
+  * Supports most requirements to manipulate the state transition graph efficiently. It can zoom, have different views, hover over nodes & edges, add callbacks, change colors of nodes & edges, etc.
+  * [MIT license](https://github.com/jacomyal/sigma.js/blob/master/LICENSE.txt) which allows modification by any purpose.
+* cons
+  * Node position should be provided. Not calulated.
+  * Edge is always straight. When 3 nodes are on the same line, it is hard to distinguish edges.
+
+### 4.3. Other Graph Representation Options, but Not Chosen
 * [SCXML](https://en.wikipedia.org/wiki/SCXML): XML based, and seems too heavy in graph representation
 * [d3js](https://d3js.org/)
