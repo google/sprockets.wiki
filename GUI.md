@@ -1,5 +1,5 @@
 # Graphic User Interface for Sprockets
-*Last updated at 2017-10-04*
+*Last updated at 2017-10-05*
 
 ## 1. Objectives
 Sprockets test_driver expands state transition graphs based on STL. Since the number of vertexes (i.e. states) and edges (i.e. transitions) could be expanded much more than ones specified in STL, an effective visual graph representation would be much helpful for users to understand what is going on currently and which state transitions fail during test.
@@ -35,14 +35,17 @@ A GUI page on a web browser connects a web socket to the web server running in t
 graphviz
 * pros
   * Actual representation of graph is automatically calculated including node positions, edge shapes, etc.
-  * [webgraphviz](http://www.webgraphviz.org/) provides js files in public.
+  * [webgraphviz](http://www.webgraphviz.org/) provides js files in public though it would be better for test_driver.py to draw SVG using pygraphviz.
   * Can change color of nodes and edges. So, possible to present progress.
-  * Display node & edge titles when mouse hovers over them.
-* cons (if we use webgraphviz without any changes. See below to overcome these)
+  * Display node & edge titles when mouse hovers over them on Chrome. Not tested with other browsers.
+* cons (if we use SVG without any changes. See below to overcome these)
   * Cannot make interactions: clicking nodes/edges, zooming, panning, etc.
   * Need to parse entire graph always.
 
-An example to draw a diagram:
+
+Converting SVG from graph notation could be done by [webgraphviz](http://www.webgraphviz.com/) or [pygrahpviz](http://pygraphviz.github.io/).
+
+An html example to draw a diagram with webgraphviz:
 ```
 <!DOCTYPE html>
 <html>
@@ -64,6 +67,13 @@ An example to draw a diagram:
   </script>
 </body>
 </html>
+```
+
+A python example to draw a diagram with pygraphviz:
+```
+>>> import pygraphviz
+>>> a = pygraphviz.AGraph('digraph G { "Welcome" -> "To"; "To" -> "Web"; "To" -> "GraphViz!"}')
+>>> a.draw(format='svg', prog='dot')
 ```
 
 The returned SVG looks like:
@@ -110,7 +120,7 @@ To overcome cons above, when returned SVG is set to the main window, we should
   * Edge is always straight. When 3 nodes are on the same line, it is hard to distinguish edges.
   * sigma.min.js should be hosted somewhere. However, this might not be a big deal since it can be hosted together with GUI files.
 
-An example to draw a diagram:
+An html example to draw a diagram:
 ```
 <!DOCTYPE html>
 <html>
