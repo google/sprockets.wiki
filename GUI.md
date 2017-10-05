@@ -34,7 +34,11 @@ _(Original diagram was rendered by [js-sequence-diagram](https://bramp.github.io
 1. _Create new entry in [rawgit.com](http://rawgit.com/)._
 1. _Update the URLs of diagram and of raw content.)_
 
+### 2.2. GUI Protocol
+_TBD_
+
 ## 3. Requirements
+GUI client and server should comply these requirements:
 * test_driver.py has a mode to accept a websocket from GUI to control test flow. GUI should be able to start the test specified in the manifest, stop the test, get the entire graph of the test, and get current test status.
 * error_handler in test_driver.py reports compile-time parsing errors and run-time state transition progress including successes and errors.
 * GUI interprets and presents the graph and state transition progress in the main window.
@@ -46,18 +50,21 @@ _(Original diagram was rendered by [js-sequence-diagram](https://bramp.github.io
 * [Stretched] For each state transition failures, GUI can instruct test_drivier.py to restart the test only to test the given transition. test_driver.py knows shortest path to test the given state transition.
 
 ## 4. Graph Representation Options
+After 2 options were investigated in detail, graphviz has been chosen because it has more pros than sigma.js.
+
 ### 4.1. [graphviz](http://www.graphviz.org/)
 graphviz
 * pros
   * Actual representation of graph is automatically calculated including node positions, edge shapes, etc.
-  * [webgraphviz](http://www.webgraphviz.org/) provides js files in public though it would be better for test_driver.py to draw SVG using pygraphviz.
+  * Multiple ways to draw graph.
+    * [webgraphviz](http://www.webgraphviz.org/) with public viz.js
+    * [pygrahpviz](http://pygraphviz.github.io/) since sprockets is made by python
+    * [networkx](https://networkx.github.io/) used by test_driver.py already depends on pygraphviz
   * Can change color of nodes and edges. So, possible to present progress.
   * Display node & edge titles when mouse hovers over them on Chrome. Not tested with other browsers.
 * cons (if we use SVG without any changes. See below to overcome these)
   * Cannot make interactions: clicking nodes/edges, zooming, panning, etc.
   * Need to parse entire graph always.
-
-Converting SVG from graph notation could be done by [webgraphviz](http://www.webgraphviz.com/) or [pygrahpviz](http://pygraphviz.github.io/).
 
 An html example to draw a diagram with webgraphviz:
 ```
