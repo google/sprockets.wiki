@@ -11,7 +11,7 @@ This document compares 2 graph representations, [graphviz](#41-graphviz) and [si
 ## 2. Overall Architecture
 ![GUI - Overall hierarchy](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/pub?w=767&h=252)
 
-(Original diagram can be editted from [here](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/edit))
+_(Original diagram can be editted from [here](https://docs.google.com/drawings/d/1foDZgt5Reu2Ln_x6T_bKmKJ-GVFL66LuvwNO8jQKKeI/edit))_
 
 When test_driver is running, it hosts a web server waiting for web socket connections from GUI pages. It supports multiple GUI pages connecting simultaneously.
 
@@ -22,7 +22,14 @@ GUI server running in test_driver.py forwards any state transition happening or 
 graphviz is used to convert state transition graph to [SVG](https://en.wikipedia.org/wiki/Scalable_Vector_Graphics). GUI page updates SVG properties according to state transition progress.
 
 ### 2.1. Overall Message Flow
+![Overall Message Flow](https://rawgit.com/protobird-git/e423636b40ba9d90a978d2e65198e18b/raw/ee9e08cfe364e5044f638e82a948991736e5cb42/SprocketsMessageFlow.svg)
 
+_(Original diagram was rendered by [js-sequence-diagram](https://bramp.github.io/js-sequence-diagrams/)._ _To update the diagram:_
+1. _Open [raw content](https://gist.githubusercontent.com/protobird-git/e423636b40ba9d90a978d2e65198e18b/raw/b839bada0c3d2f8c3b31898a650da45569b45cc1/SprocketsMessageFlow.svg) of [gist of this diagram](https://gist.github.com/protobird-git/e423636b40ba9d90a978d2e65198e18b)._
+2. _Copy content from after `<source><![CDATA[` to before `]]></source>`._
+3. _Paste copied text into one of text areas in [js-sequence-diagram](https://bramp.github.io/js-sequence-diagrams/)._
+4. _Download "Simple" theme as SVG._
+5. _Update [gist of this diagram](https://gist.github.com/protobird-git/e423636b40ba9d90a978d2e65198e18b) with new SVG.)_
 
 ## 3. Requirements
 * test_driver.py has a mode to accept a websocket from GUI to control test flow. GUI should be able to start the test specified in the manifest, stop the test, get the entire graph of the test, and get current test status.
