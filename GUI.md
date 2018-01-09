@@ -1,5 +1,5 @@
 # Graphic User Interface for Sprockets
-*Last updated at 2017-10-05*
+*Last updated at 2018-01-09*
 
 ## 1. Objectives
 Sprockets test_driver expands state transition graphs based on STL. Since the number of vertexes (i.e. states) and edges (i.e. transitions) could be expanded much more than ones specified in STL, an effective visual graph representation would be much helpful for users to understand what is going on currently and which state transitions fail during test.
@@ -38,7 +38,7 @@ _(Original diagram was rendered by [js-sequence-diagram](https://bramp.github.io
 1. _Update the URLs of diagram and of raw content.)_
 
 ### 2.2. GUI Protocol
-_TBD_
+The protocol specification is defined in a [separate page](../GUI-Protocol).
 
 ## 3. Requirements
 GUI client and server should comply these requirements:
