@@ -38,7 +38,7 @@ _(Original diagram was rendered by [js-sequence-diagram](https://bramp.github.io
 1. _Update the URLs of diagram and of raw content.)_
 
 ### 2.2. GUI Protocol
-The protocol specification is defined in a [separate page](../GUI-Protocol).
+The protocol specification is defined in a [separate page](GUI-Protocol).
 
 ## 3. Requirements
 GUI client and server should comply these requirements:
