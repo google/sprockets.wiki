@@ -96,7 +96,7 @@ transition tMediaStop(string appId) {
 
 This is the graph structure that the test driver will communicated with the GUI. Note the diagram below is by no means what the GUI will actually look like. The graph structure is presented here for illustration purposes only.
 
-![What is this?](https://drive.google.com/file/d/1fxNCUGBoqqOurvO9sILRTEuR4zktcSZA/view?usp=sharing)
+![???](https://drive.google.com/file/d/1fxNCUGBoqqOurvO9sILRTEuR4zktcSZA/view?usp=sharing)
 
 ## Protocol/Messages
 
