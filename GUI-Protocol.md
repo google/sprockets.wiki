@@ -1,5 +1,3 @@
-GUI Protocol
-
 ## Background
 
 The Sprockets test driver will communicate with the Sprockets GUI page over a web socket as described [here](https://github.com/google/sprockets/wiki/GUI). The test driver must communicate the state transition graph’s structure to the GUI as well as provide updates when transitions are made. The document describes the protocol between the test driver and GUI in detail.
