@@ -1,8 +1,4 @@
-Sprockets GUI Protocol
-
-(go/sprockets-gui-protocol)
-
-[[TOC]]
+GUI Protocol
 
 ## Background
 
