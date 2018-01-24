@@ -1,4 +1,4 @@
-**2017 Q4**
+**2018 Q1**
 * O(mbjorge): Better error message for command line interface
   * KR: identify 2 places to improve
 * O(stopping): Define long-term stable built-in event API
@@ -8,6 +8,18 @@
   * KR: design doc
   * Stretched: implementation
 * O(protobird-git): Build GUI
+  * KR: GUI page running
+
+**2017 Q4** **`1.7`**
+* O(mbjorge): Better error message for command line interface **`0`**
+  * KR: identify 2 places to improve
+* O(stopping): Define long-term stable built-in event API **`0`**
+  * KR: API doc
+  * Stretched: implementation
+* O(esum26): Complete GUI protocol **`0`**
+  * KR: design doc
+  * Stretched: implementation
+* O(protobird-git): Build GUI **`7`**
   * KR: GUI page running
 
 **2017 Q3** **`8`**
