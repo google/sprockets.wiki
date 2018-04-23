@@ -1,3 +1,9 @@
+**2018 Q2**
+* O(esum26): Complete GUI protocol
+  * KR: design doc in wiki
+* O(protobird-git): Build GUI
+  * KR: GUI page running with GUI protocol
+
 **2018 Q1** **`1.7`**
 * O(mbjorge): Better error message for command line interface **`0`**
   * KR: identify 2 places to improve
